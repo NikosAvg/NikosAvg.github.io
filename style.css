@@ -1,19 +1,13 @@
 :root {
-    --bg: #f9fafc;
-    --text: #111827;
-    --primary: #3b82f6;
-    --card: #ffffff;
-    --nav: #1f2937;
-    --footer: #1f2937;
-}
-
-body.dark {
-    --bg: #111827;
-    --text: #f9fafc;
-    --primary: #60a5fa;
-    --card: #1e293b;
-    --nav: #0f172a;
-    --footer: #0f172a;
+    --bg: #23261f;
+    --text: #d8d9ce;
+    --muted: #a3a695;
+    --primary: #b4c298;
+    --card: #2c3027;
+    --line: #3d4236;
+    --nav: #1d201a;
+    --footer: #1d201a;
+    color-scheme: dark;
 }
 
 body {
@@ -49,7 +43,7 @@ nav li {
 }
 
 nav a {
-    color: var(--bg);
+    color: var(--text);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s;
@@ -57,14 +51,6 @@ nav a {
 
 nav a:hover {
     color: var(--primary);
-}
-
-#toggleMode {
-    background: none;
-    border: none;
-    color: var(--bg);
-    cursor: pointer;
-    font-size: 18px;
 }
 
 .container {
@@ -77,7 +63,7 @@ nav a:hover {
     width: 140px;
     border-radius: 50%;
     border: 3px solid var(--primary);
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+    box-shadow: none;
     margin-bottom: 20px;
 }
 
@@ -89,7 +75,8 @@ h1 {
 
 h2 {
     color: var(--text);
-    border-bottom: 2px solid var(--primary);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
     display: inline-block;
     margin-bottom: 10px;
 }
@@ -105,33 +92,41 @@ li {
 
 .project {
     display: flex;
+    gap: 24px;
+    align-items: center;
     background: var(--card);
-    border-radius: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     padding: 20px;
     margin-bottom: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    align-items: center;
-    transition: transform 0.3s ease;
 }
 
 .project:hover {
-    transform: translateY(-4px);
+    border-color: var(--primary);
 }
 
 .project img {
-    width: 120px;
-    height: auto;
+    width: 300px;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    flex-shrink: 0;
     border-radius: 6px;
-    margin-right: 20px;
 }
 
-.project a {
+.project h3 {
+    margin-top: 0;
+}
+
+.project a,
+.content a,
+.container a {
     color: var(--primary);
     text-decoration: none;
     font-weight: 500;
 }
 
-.project a:hover {
+.project a:hover,
+.container a:hover {
     text-decoration: underline;
 }
 
@@ -139,7 +134,7 @@ footer {
     text-align: center;
     padding: 20px 0;
     background: var(--footer);
-    color: var(--bg);
+    color: var(--muted);
     margin-top: 40px;
 }
 
@@ -190,7 +185,7 @@ footer {
 
 .timeline-date {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: var(--muted);
     display: block;
     margin-bottom: 5px;
 }
@@ -206,6 +201,15 @@ footer {
 }
 
 @media screen and (max-width: 768px) {
+    .project {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .project img {
+        width: 100%;
+    }
+
     .main-layout {
         flex-direction: column;
         padding: 20px;
